@@ -1,0 +1,32 @@
+@startuml
+!theme plain
+title Create Donation Sequence
+
+actor Donor
+participant "Create Screen" as Create
+participant "Supabase Storage" as Storage
+participant "Supabase DB" as DB
+
+Donor -> Create: Fill donation form\n(title, description, category, location)
+Donor -> Create: Select image (optional)
+
+alt Image Selected
+    Create -> Create: pickImage()
+    Create -> Storage: storage.upload(fileName, fileData)
+    Storage --> Create: {data: {path}, error}
+    Create -> Storage: storage.getPublicUrl(fileName)
+    Storage --> Create: publicUrl
+end
+
+Create -> DB: donations.insert({\n  donor_id,\n  title,\n  description,\n  category,\n  location,\n  image_url,\n  status: 'pending'\n})
+
+alt Insert Successful
+    DB --> Create: {data, error: null}
+    Create --> Donor: Show Success Alert
+    Create -> Create: Navigate to Home
+else Insert Failed
+    DB --> Create: {error}
+    Create --> Donor: Show Error Alert
+end
+
+@enduml

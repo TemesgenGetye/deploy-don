@@ -1,0 +1,133 @@
+@startuml
+!theme plain
+left to right direction
+skinparam packageStyle rectangle
+
+title DonationApp - Use Case Diagram
+
+actor "Guest" as guest
+actor "Donor" as donor
+actor "Recipient" as recipient
+actor "Admin" as admin
+
+rectangle "DonationApp System" {
+  ' Authentication Use Cases
+  package "Authentication" {
+    usecase "Register" as UC1
+    usecase "Login" as UC2
+    usecase "Logout" as UC3
+    usecase "Update Profile" as UC4
+  }
+  
+  ' Donation Use Cases
+  package "Donation Management" {
+    usecase "Create Donation" as UC5
+    usecase "View Donations" as UC6
+    usecase "Search Donations" as UC7
+    usecase "Filter by Category" as UC8
+    usecase "View Donation Details" as UC9
+  }
+  
+  ' Request Use Cases
+  package "Request Management" {
+    usecase "Request Donation" as UC10
+    usecase "View Requests" as UC11
+    usecase "Approve Request" as UC12
+    usecase "Reject Request" as UC13
+    usecase "Complete Donation" as UC14
+  }
+  
+  ' Campaign Use Cases
+  package "Campaign Management" {
+    usecase "Create Campaign" as UC15
+    usecase "View Campaigns" as UC16
+    usecase "Send Money" as UC17
+    usecase "View Campaign Details" as UC18
+  }
+  
+  ' Communication Use Cases
+  package "Communication" {
+    usecase "Send Message" as UC19
+    usecase "View Conversations" as UC20
+  }
+  
+  ' Rating Use Cases
+  package "Rating & Review" {
+    usecase "Rate Donor" as UC21
+    usecase "View Reviews" as UC22
+  }
+  
+  ' Reporting Use Cases
+  package "Reporting" {
+    usecase "Report User/Content" as UC23
+    usecase "View Reports" as UC24
+    usecase "Resolve Report" as UC25
+  }
+  
+  ' Admin Use Cases
+  package "Administration" {
+    usecase "Verify Recipient" as UC26
+    usecase "Approve Donation" as UC27
+    usecase "Approve Campaign" as UC28
+    usecase "Block User" as UC29
+    usecase "Manage Users" as UC30
+  }
+}
+
+' Guest connections
+guest --> UC1
+guest --> UC2
+guest --> UC6
+
+' Donor connections
+donor --> UC2
+donor --> UC3
+donor --> UC4
+donor --> UC5
+donor --> UC6
+donor --> UC7
+donor --> UC8
+donor --> UC9
+donor --> UC11
+donor --> UC12
+donor --> UC13
+donor --> UC14
+donor --> UC16
+donor --> UC17
+donor --> UC18
+donor --> UC19
+donor --> UC20
+donor --> UC22
+donor --> UC23
+
+' Recipient connections
+recipient --> UC2
+recipient --> UC3
+recipient --> UC4
+recipient --> UC6
+recipient --> UC7
+recipient --> UC8
+recipient --> UC9
+recipient --> UC10
+recipient --> UC11
+recipient --> UC15
+recipient --> UC16
+recipient --> UC18
+recipient --> UC19
+recipient --> UC20
+recipient --> UC21
+recipient --> UC22
+recipient --> UC23
+
+' Admin connections
+admin --> UC2
+admin --> UC3
+admin --> UC24
+admin --> UC25
+admin --> UC26
+admin --> UC27
+admin --> UC28
+admin --> UC29
+admin --> UC30
+
+@enduml

@@ -1,0 +1,112 @@
+@startuml
+!theme plain
+title DonationApp Entity-Relationship Diagram
+
+entity "Profile" {
+  * id : UUID <<PK>>
+  --
+  * email : VARCHAR(255) <<UNIQUE>>
+  * full_name : VARCHAR(255)
+  phone : VARCHAR(20)
+  * role : ENUM(donor, recipient, admin)
+  avatar_url : TEXT
+  location : VARCHAR(255)
+  verification_image_url : TEXT
+  recipient_status : ENUM(unrequested, requested, approved)
+  blocked : BOOLEAN
+  * created_at : TIMESTAMP
+  * updated_at : TIMESTAMP
+}
+
+entity "Donation" {
+  * id : UUID <<PK>>
+  --
+  * donor_id : UUID <<FK>>
+  * title : VARCHAR(255)
+  * description : TEXT
+  * category : VARCHAR(100)
+  * location : VARCHAR(255)
+  image_url : TEXT
+  * status : ENUM(pending, available, claimed, completed, rejected)
+  * created_at : TIMESTAMP
+  * updated_at : TIMESTAMP
+}
+
+entity "Request" {
+  * id : UUID <<PK>>
+  --
+  * donation_id : UUID <<FK>>
+  * recipient_id : UUID <<FK>>
+  * message : TEXT
+  * status : ENUM(pending, approved, rejected)
+  * created_at : TIMESTAMP
+  * updated_at : TIMESTAMP
+}
+
+entity "Campaign" {
+  * id : UUID <<PK>>
+  --
+  * recipient_id : UUID <<FK>>
+  * title : VARCHAR(255)
+  * description : TEXT
+  goal_amount : DECIMAL(10,2)
+  collected_amount : DECIMAL(10,2)
+  * category : VARCHAR(100)
+  * location : VARCHAR(255)
+  image_url : TEXT
+  * status : ENUM(pending, active, paused, completed, rejected)
+  * created_at : TIMESTAMP
+  * updated_at : TIMESTAMP
+}
+
+entity "Rating" {
+  * id : UUID <<PK>>
+  --
+  * donation_id : UUID <<FK>>
+  * recipient_id : UUID <<FK>>
+  * donor_id : UUID <<FK>>
+  * rating : INTEGER(1-5)
+  comment : TEXT
+  * created_at : TIMESTAMP
+}
+
+entity "Report" {
+  * id : UUID <<PK>>
+  --
+  * reporter_id : UUID <<FK>>
+  * reported_id : UUID <<FK>>
+  * type : ENUM(user, donation)
+  * reason : VARCHAR(255)
+  description : TEXT
+  * status : ENUM(pending, reviewed, resolved)
+  * created_at : TIMESTAMP
+}
+
+entity "Message" {
+  * id : UUID <<PK>>
+  --
+  campaign_id : UUID <<FK>>
+  donation_id : UUID <<FK>>
+  * sender_id : UUID <<FK>>
+  * receiver_id : UUID <<FK>>
+  * content : TEXT
+  * read : BOOLEAN
+  * created_at : TIMESTAMP
+}
+
+' Relationships
+Profile ||--o{ Donation : "creates (donor_id)"
+Profile ||--o{ Request : "makes (recipient_id)"
+Profile ||--o{ Campaign : "creates (recipient_id)"
+Profile ||--o{ Rating : "gives (donor_id)"
+Profile ||--o{ Rating : "receives (recipient_id)"
+Profile ||--o{ Report : "submits (reporter_id)"
+Profile ||--o{ Report : "receives (reported_id)"
+Profile ||--o{ Message : "sends (sender_id)"
+Profile ||--o{ Message : "receives (receiver_id)"
+Donation ||--o{ Request : "has"
+Donation ||--o{ Rating : "has"
+Donation ||--o{ Message : "has"
+Campaign ||--o{ Message : "has"
+
+@enduml

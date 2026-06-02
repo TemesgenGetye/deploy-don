@@ -1,0 +1,29 @@
+@startuml
+!theme plain
+title Report Status State Machine
+
+[*] --> Pending : User submits report
+
+state Pending {
+    Pending : Awaiting admin review
+    Pending : Visible in admin dashboard
+}
+
+Pending --> Reviewed : Admin reviews
+
+state Reviewed {
+    Reviewed : Under investigation
+    Reviewed : Action being determined
+}
+
+Reviewed --> Resolved : Action taken
+
+state Resolved {
+    Resolved : Report closed
+    Resolved : Action completed
+    Resolved : (User blocked/Content removed)
+}
+
+Resolved --> [*]
+
+@enduml

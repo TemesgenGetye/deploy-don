@@ -1,0 +1,43 @@
+@startuml
+!theme plain
+title Campaign Status State Machine
+
+[*] --> Pending : Recipient creates campaign
+
+state Pending {
+    Pending : Waiting for admin approval
+}
+
+Pending --> Active : Admin approves
+Pending --> Rejected : Admin rejects
+
+state Active {
+    Active : Visible to donors
+    Active : Can receive donations
+    Active : Messages enabled
+}
+
+Active --> Paused : Recipient pauses
+Active --> Completed : Goal reached OR\nRecipient ends
+
+state Paused {
+    Paused : Temporarily hidden
+    Paused : No new donations
+}
+
+Paused --> Active : Recipient resumes
+
+state Completed {
+    Completed : Campaign ended
+    Completed : Final amount recorded
+}
+
+state Rejected {
+    Rejected : Not approved
+    Rejected : Not visible
+}
+
+Completed --> [*]
+Rejected --> [*]
+
+@enduml

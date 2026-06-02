@@ -1,0 +1,68 @@
+@startuml
+!theme plain
+title DonationApp Project Gantt Chart
+project starts 2025-10-01
+
+' General styling
+skinparam backgroundColor #FFFFFF
+skinparam ganttFontName Arial
+skinparam ganttFontSize 12
+skinparam ganttBarCornerRadius 6
+skinparam ganttTaskBorderColor #2C3E50
+skinparam ganttTaskTextColor #2C3E50
+skinparam ganttSectionFontSize 14
+skinparam ganttSectionFontStyle bold
+
+' Time scale
+printscale weekly
+saturday are closed
+sunday are closed
+
+' =========================
+' Phase 1
+' =========================
+section Phase 1: Requirement Analysis
+Research and gathering       :done, p1, 2025-10-01, 5w
+milestone Phase 1 Complete  :milestone, m1, 2025-11-03
+
+' =========================
+' Phase 2
+' =========================
+section Phase 2: System Design
+Architecture, database, UI  :p2, 2025-11-03, 3w
+milestone Phase 2 Complete  :milestone, m2, 2025-11-24
+
+' =========================
+' Phase 3
+' =========================
+section Phase 3: Implementation
+Frontend development        :p3a, 2025-11-25, 4w
+Backend development         :p3b, after p3a, 3w
+AI integration              :p3c, after p3b, 2w
+milestone Phase 3 Complete  :milestone, m3, 2026-01-31
+
+' =========================
+' Phase 4
+' =========================
+section Phase 4: Testing
+Unit & integration testing  :p4a, 2026-02-01, 2w
+System & UAT testing        :p4b, after p4a, 2w
+milestone Phase 4 Complete  :milestone, m4, 2026-02-28
+
+' =========================
+' Phase 5
+' =========================
+section Phase 5: Deployment
+Cloud hosting setup         :p5a, 2026-03-01, 2w
+Pilot deployment            :p5b, after p5a, 2w
+milestone Deployment Done   :milestone, m5, 2026-03-31
+
+' =========================
+' Phase 6
+' =========================
+section Phase 6: Maintenance & Documentation
+System adjustments          :p6a, 2026-04-01, 4w
+Documentation & finalization:p6b, after p6a, 5w
+milestone Project Complete  :milestone, m6, 2026-06-07
+
+@enduml

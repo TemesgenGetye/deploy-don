@@ -1,0 +1,28 @@
+@startuml
+!theme plain
+title Admin Verification Process Sequence
+
+actor Admin
+participant "Admin Screen" as AdminUI
+participant "Supabase DB" as DB
+
+Admin -> AdminUI: Navigate to Admin Dashboard
+AdminUI -> DB: profiles.select()\n.eq('recipient_status', 'requested')\n.not('verification_image_url', 'is', null)
+DB --> AdminUI: pending verifications list
+
+Admin -> AdminUI: Review verification image
+Admin -> AdminUI: Click Approve/Reject
+
+alt Approve
+    AdminUI -> DB: profiles.update({\n  recipient_status: 'approved'\n}).eq('id', userId)
+    DB --> AdminUI: {data, error}
+    AdminUI --> Admin: Show "Approved" success
+else Reject
+    AdminUI -> DB: profiles.update({\n  recipient_status: 'unrequested'\n}).eq('id', userId)
+    DB --> AdminUI: {data, error}
+    AdminUI --> Admin: Show "Rejected" success
+end
+
+AdminUI -> AdminUI: Refresh verifications list
+
+@enduml

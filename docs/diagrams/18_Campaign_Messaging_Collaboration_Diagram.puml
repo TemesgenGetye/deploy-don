@@ -1,0 +1,23 @@
+@startuml
+!theme plain
+title Campaign Messaging Collaboration Diagram
+
+object "Donor" as donor
+object "CampaignDetails" as campaign
+object "ChatSection" as chat
+object "SupabaseDB" as db
+object "RealtimeChannel" as realtime
+object "Recipient" as recipient
+
+donor --> campaign : 1: viewCampaign()
+campaign --> chat : 2: openChat()
+chat --> db : 3: fetchMessages()
+db --> chat : 4: return message history
+donor --> chat : 5: enterMessage()
+chat --> db : 6: insertMessage()
+db --> realtime : 7: broadcastMessage()
+realtime --> recipient : 8: receiveNotification()
+recipient --> chat : 9: viewConversation()
+chat --> db : 10: displayMessage()
+
+@enduml

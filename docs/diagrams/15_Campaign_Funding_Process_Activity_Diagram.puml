@@ -1,0 +1,74 @@
+@startuml
+!theme plain
+title Campaign Funding Process Activity Diagram
+
+|Recipient|
+start
+:Open Create Screen;
+:Fill campaign details;
+:Enter goal amount (optional);
+:Select category;
+:Enter location;
+
+if (Add image?) then (yes)
+    :Select image from gallery;
+    :Upload image to storage;
+else (no)
+endif
+
+:Submit campaign;
+
+|System|
+:Validate input;
+
+if (Valid?) then (yes)
+    :Save campaign with\nstatus = 'pending';
+    :Notify admin;
+else (no)
+    |Recipient|
+    :Show validation error;
+    stop
+endif
+
+|Admin|
+:Review campaign;
+:Verify legitimacy;
+
+if (Approve?) then (yes)
+    :Update status = 'active';
+    |System|
+    :Make visible to donors;
+else (no)
+    :Update status = 'rejected';
+    |System|
+    :Notify recipient;
+    stop
+endif
+
+|Donor|
+:Browse active campaigns;
+:View campaign details;
+:Click "Send Money";
+:Select payment method;
+:Enter amount;
+
+|System|
+:Validate amount;
+
+if (Amount <= remaining goal?) then (yes)
+    :Update collected_amount;
+    :Show success message;
+    
+    if (Goal reached?) then (yes)
+        :Update status = 'completed';
+        :Notify recipient;
+    else (no)
+    endif
+else (no)
+    |Donor|
+    :Show "exceeds goal" error;
+endif
+
+stop
+
+@enduml

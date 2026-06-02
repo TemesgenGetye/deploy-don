@@ -1,0 +1,28 @@
+@startuml
+!theme plain
+title Request Status State Machine
+
+[*] --> Pending : Recipient creates request
+
+state Pending {
+    Pending : Waiting for donor review
+    Pending : Message visible to donor
+}
+
+Pending --> Approved : Donor approves
+Pending --> Rejected : Donor rejects
+
+state Approved {
+    Approved : Donor contact shared
+    Approved : Awaiting completion
+}
+
+state Rejected {
+    Rejected : Request denied
+    Rejected : Recipient notified
+}
+
+Approved --> [*] : Donation completed
+Rejected --> [*]
+
+@enduml

@@ -1,0 +1,43 @@
+@startuml
+!theme plain
+title Donation Request Flow Sequence
+
+actor Recipient
+actor Donor
+participant "Home Screen" as Home
+participant "Requests Screen" as Requests
+participant "Supabase DB" as DB
+
+== Request Creation ==
+Recipient -> Home: View available donations
+Recipient -> Home: Click "Request This Item"
+Recipient -> Home: Enter request message
+Home -> DB: requests.insert({\n  donation_id,\n  recipient_id,\n  message,\n  status: 'pending'\n})
+DB --> Home: {data, error}
+Home --> Recipient: Show Success
+
+== Request Review ==
+Donor -> Requests: View pending requests
+Requests -> DB: requests.select()\n.in('donation_id', donorDonationIds)
+DB --> Requests: requests list
+
+alt Approve Request
+    Donor -> Requests: Click "Approve"
+    Requests -> DB: requests.update({status: 'approved'})
+    DB --> Requests: {data, error}
+    Requests --> Donor: Show Success
+    Requests --> Recipient: Show donor contact info
+else Reject Request
+    Donor -> Requests: Click "Reject"
+    Requests -> DB: requests.update({status: 'rejected'})
+    DB --> Requests: {data, error}
+    Requests --> Donor: Show Success
+end
+
+== Complete Donation ==
+Donor -> Requests: Click "Complete"
+Requests -> DB: donations.update({status: 'completed'})
+DB --> Requests: {data, error}
+Requests --> Donor: Show Success
+
+@enduml

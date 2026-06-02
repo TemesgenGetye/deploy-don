@@ -1,0 +1,170 @@
+@startuml
+!theme plain
+title DonationApp Class Diagram
+
+' Enumerations
+enum UserRole {
+  donor
+  recipient
+  admin
+}
+
+enum RecipientStatus {
+  unrequested
+  requested
+  approved
+}
+
+enum DonationStatus {
+  pending
+  available
+  claimed
+  completed
+  rejected
+}
+
+enum RequestStatus {
+  pending
+  approved
+  rejected
+}
+
+enum CampaignStatus {
+  pending
+  active
+  paused
+  completed
+  rejected
+}
+
+enum ReportStatus {
+  pending
+  reviewed
+  resolved
+}
+
+enum ReportType {
+  user
+  donation
+}
+
+' Classes
+class Profile {
+  -id: UUID <<PK>>
+  -email: String
+  -full_name: String
+  -phone: String
+  -role: UserRole
+  -avatar_url: String
+  -location: String
+  -verification_image_url: String
+  -recipient_status: RecipientStatus
+  -blocked: Boolean
+  -created_at: DateTime
+  -updated_at: DateTime
+  +updateProfile()
+  +uploadVerificationImage()
+}
+
+class Donation {
+  -id: UUID <<PK>>
+  -donor_id: UUID <<FK>>
+  -title: String
+  -description: String
+  -category: String
+  -location: String
+  -image_url: String
+  -status: DonationStatus
+  -created_at: DateTime
+  -updated_at: DateTime
+  +create()
+  +updateStatus()
+}
+
+class Request {
+  -id: UUID <<PK>>
+  -donation_id: UUID <<FK>>
+  -recipient_id: UUID <<FK>>
+  -message: String
+  -status: RequestStatus
+  -created_at: DateTime
+  -updated_at: DateTime
+  +create()
+  +approve()
+  +reject()
+  +updateStatus()
+}
+
+class Campaign {
+  -id: UUID <<PK>>
+  -recipient_id: UUID <<FK>>
+  -title: String
+  -description: String
+  -goal_amount: Decimal
+  -collected_amount: Decimal
+  -category: String
+  -location: String
+  -image_url: String
+  -status: CampaignStatus
+  -created_at: DateTime
+  -updated_at: DateTime
+  +create()
+  +updateStatus()
+  +addContribution()
+}
+
+class Rating {
+  -id: UUID <<PK>>
+  -donation_id: UUID <<FK>>
+  -recipient_id: UUID <<FK>>
+  -donor_id: UUID <<FK>>
+  -rating: Integer
+  -comment: String
+  -created_at: DateTime
+  +create()
+  +getAverageRatingForDonor()
+}
+
+class Report {
+  -id: UUID <<PK>>
+  -reporter_id: UUID <<FK>>
+  -reported_id: UUID <<FK>>
+  -type: ReportType
+  -reason: String
+  -description: String
+  -status: ReportStatus
+  -created_at: DateTime
+  +create()
+  +resolve()
+}
+
+class Message {
+  -id: UUID <<PK>>
+  -campaign_id: UUID <<FK>>
+  -donation_id: UUID <<FK>>
+  -sender_id: UUID <<FK>>
+  -receiver_id: UUID <<FK>>
+  -content: String
+  -read: Boolean
+  -created_at: DateTime
+  +send()
+  +markAsRead()
+  +getMessages()
+}
+
+' Relationships
+Profile "1" -- "*" Donation : creates
+Profile "1" -- "*" Request : makes
+Profile "1" -- "*" Campaign : creates
+Profile "1" -- "*" Rating : receives
+Profile "1" -- "*" Rating : gives
+Profile "1" -- "*" Report : submits
+Profile "1" -- "*" Report : receives
+Profile "1" -- "*" Message : sends
+Profile "1" -- "*" Message : receives
+Donation "1" -- "*" Request : has
+Donation "1" -- "*" Rating : has
+Campaign "1" -- "*" Message : has
+Donation "1" -- "*" Message : has
+
+@enduml

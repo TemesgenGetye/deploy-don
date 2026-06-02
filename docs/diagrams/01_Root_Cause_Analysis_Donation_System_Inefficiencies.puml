@@ -1,0 +1,35 @@
+@startuml
+!theme plain
+title Root Cause Analysis - Donation System Inefficiencies
+
+rectangle "Inefficient\nDonation\nSystem" as problem #LightCoral
+
+rectangle "People" as people {
+  card "Lack of trust between parties"
+  card "No verification process"
+  card "Limited digital literacy"
+}
+
+rectangle "Process" as process {
+  card "Manual coordination"
+  card "No standardized workflow"
+  card "Delayed approvals"
+}
+
+rectangle "Technology" as tech {
+  card "Fragmented systems"
+  card "No mobile access"
+  card "Poor user experience"
+}
+
+rectangle "Communication" as comm {
+  card "No direct messaging"
+  card "Information gaps"
+  card "Delayed notifications"
+}
+
+people --> problem
+process --> problem
+tech --> problem
+comm --> problem
+@enduml

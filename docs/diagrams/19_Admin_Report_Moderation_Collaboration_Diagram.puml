@@ -1,0 +1,27 @@
+@startuml
+!theme plain
+title Admin Report Moderation Collaboration Diagram
+
+object "User" as user
+object "ReportModal" as reportModal
+object "SupabaseDB" as db
+object "AdminDashboard" as dashboard
+object "ReportsList" as reportsList
+object "Admin" as admin
+
+user --> reportModal : 1: openReport()
+user --> reportModal : 2: selectReported()
+user --> reportModal : 3: addDescription()
+reportModal --> db : 4: createReport()
+db --> admin : 5: notifyNewReport()
+admin --> dashboard : 6: openDashboard()
+dashboard --> reportsList : 7: viewReports()
+reportsList --> db : 8: fetchReports()
+db --> reportsList : 9: return reports list
+admin --> reportsList : 10: reviewReport()
+admin --> reportsList : 11: takeAction()
+reportsList --> db : 12: updateReportStatus()
+reportsList --> db : 13: blockUser()
+db --> reportsList : 14: return updated data
+
+@enduml

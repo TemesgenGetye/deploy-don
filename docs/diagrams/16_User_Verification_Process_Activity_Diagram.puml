@@ -1,0 +1,60 @@
+@startuml
+!theme plain
+title User Verification Process Activity Diagram
+
+|Recipient|
+start
+:Navigate to Profile;
+:View verification status;
+
+if (Status = 'unrequested'?) then (yes)
+    :Click "Upload Verification Image";
+    :Select image from gallery;
+    
+    |System|
+    :Upload image to storage;
+    :Get public URL;
+    :Update profile with\nverification_image_url;
+    :Update recipient_status = 'requested';
+    
+    |Recipient|
+    :See "Pending Approval" status;
+else (no)
+    if (Status = 'requested'?) then (yes)
+        :Wait for admin review;
+    else (no)
+        :Already approved - full access;
+        stop
+    endif
+endif
+
+|Admin|
+:Open Admin Dashboard;
+:Navigate to Verifications tab;
+:View pending verifications;
+:Review verification image;
+
+if (Image valid and legitimate?) then (yes)
+    :Click "Approve";
+    
+    |System|
+    :Update recipient_status = 'approved';
+    :Grant full access;
+    
+    |Recipient|
+    :Receive approval notification;
+    :Can now create campaigns;
+    :Can now request donations;
+else (no)
+    :Click "Reject";
+    
+    |System|
+    :Update recipient_status = 'unrequested';
+    
+    |Recipient|
+    :Can re-upload new image;
+endif
+
+stop
+
+@enduml

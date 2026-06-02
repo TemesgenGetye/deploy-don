@@ -1,0 +1,32 @@
+@startuml
+!theme plain
+title Recipient Verification Status State Machine
+
+[*] --> Unrequested : User registers as recipient
+
+state Unrequested {
+    Unrequested : No verification submitted
+    Unrequested : Limited access
+    Unrequested : Cannot create campaigns
+    Unrequested : Cannot request donations
+}
+
+Unrequested --> Requested : Upload verification image
+
+state Requested {
+    Requested : Verification pending
+    Requested : Waiting for admin review
+}
+
+Requested --> Approved : Admin approves
+Requested --> Unrequested : Admin rejects
+
+state Approved {
+    Approved : Full access granted
+    Approved : Can create campaigns
+    Approved : Can request donations
+}
+
+Approved --> [*]
+
+@enduml

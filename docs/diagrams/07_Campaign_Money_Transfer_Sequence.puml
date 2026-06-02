@@ -1,0 +1,39 @@
+@startuml
+!theme plain
+title Campaign Money Transfer Sequence
+
+actor Donor
+participant "Campaigns Screen" as Campaigns
+participant "MoneySendingModal" as Modal
+participant "Supabase DB" as DB
+
+Donor -> Campaigns: View active campaigns
+Donor -> Campaigns: Click "Send Money"
+Campaigns -> Modal: Open modal with campaign info
+
+Donor -> Modal: Select bank/payment method
+Donor -> Modal: Enter account number
+Donor -> Modal: Enter amount
+
+Modal -> Modal: Validate amount\n(amount <= remaining goal)
+
+alt Validation Passed
+    Modal -> DB: campaigns.select('collected_amount')\n.eq('id', campaignId)
+    DB --> Modal: current campaign data
+    
+    Modal -> DB: campaigns.update({\n  collected_amount: newAmount\n}).eq('id', campaignId)
+    
+    alt Update Successful
+        DB --> Modal: {data, error: null}
+        Modal --> Donor: Show Success Alert
+        Modal -> Modal: Close modal
+        Modal -> Campaigns: Refresh campaigns list
+    else Update Failed
+        DB --> Modal: {error}
+        Modal --> Donor: Show Error Alert
+    end
+else Validation Failed
+    Modal --> Donor: Show "Amount exceeds goal" error
+end
+
+@enduml

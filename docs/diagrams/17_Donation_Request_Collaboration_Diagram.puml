@@ -1,0 +1,32 @@
+@startuml
+!theme plain
+title Donation Request Collaboration Diagram
+
+object "Recipient" as recipient
+object "HomeScreen" as home
+object "DonationDetails" as details
+object "RequestModal" as modal
+object "SupabaseDB" as db
+object "Donor" as donor
+object "RequestsScreen" as requests
+
+recipient --> home : 1: viewDonations()
+home --> db : 2: fetchDonations()
+db --> home : 3: return donations list
+home --> details : 4: selectDonation()
+recipient --> details : 5: click "Request This Item"
+details --> modal : 6: openRequestModal()
+recipient --> modal : 7: enterMessage()
+modal --> db : 8: createRequest()
+db --> modal : 9: return request data
+modal --> recipient : 10: showSuccess()
+db --> donor : 11: notifyNewRequest()
+donor --> requests : 12: viewRequests()
+requests --> db : 13: fetchRequests()
+db --> requests : 14: return requests list
+donor --> requests : 15: approveRequest()
+requests --> db : 16: updateRequestStatus()
+db --> requests : 17: return updated request
+requests --> recipient : 18: showDonorContact()
+
+@enduml

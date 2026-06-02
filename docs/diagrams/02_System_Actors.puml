@@ -1,0 +1,16 @@
+@startuml
+!theme plain
+title System Actors
+
+actor "Guest" as guest
+actor "Donor" as donor
+actor "Recipient" as recipient
+actor "Admin" as admin
+actor "Supabase\n(External System)" as supabase
+
+note right of guest : Unregistered user\nCan only view public info
+note right of donor : Registered user who\ndonates items/money
+note right of recipient : Verified user who\nreceives donations
+note right of admin : System administrator\nwith full access
+note right of supabase : Backend service for\nauth, database, storage
+@enduml

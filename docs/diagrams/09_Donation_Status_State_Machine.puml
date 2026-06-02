@@ -1,0 +1,42 @@
+@startuml
+!theme plain
+title Donation Status State Machine
+
+[*] --> Pending : Donor creates donation
+
+state Pending {
+    Pending : Waiting for admin approval
+}
+
+Pending --> Available : Admin approves
+Pending --> Rejected : Admin rejects
+
+state Available {
+    Available : Visible to recipients
+    Available : Can receive requests
+}
+
+Available --> Claimed : Request approved
+
+state Claimed {
+    Claimed : Reserved for recipient
+    Claimed : Awaiting handover
+}
+
+Claimed --> Completed : Donor marks complete
+Claimed --> Available : Request cancelled
+
+state Completed {
+    Completed : Donation delivered
+    Completed : Can be rated
+}
+
+state Rejected {
+    Rejected : Not approved
+    Rejected : Not visible
+}
+
+Completed --> [*]
+Rejected --> [*]
+
+@enduml

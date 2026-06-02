@@ -1,0 +1,30 @@
+@startuml
+!theme plain
+title User Registration Sequence
+
+actor User
+participant "Mobile App" as App
+participant "AuthContext" as Auth
+participant "Supabase Auth" as SAuth
+participant "Supabase DB" as DB
+
+User -> App: Open Register Screen
+User -> App: Enter credentials\n(email, password, name, role)
+App -> Auth: signUp(email, password, fullName, role)
+Auth -> SAuth: auth.signUp(email, password, options)
+SAuth --> Auth: {data: {user}, error}
+
+alt Registration Successful
+    Auth -> DB: profiles.insert({id, email, full_name, role})
+    DB --> Auth: {data, error}
+    Auth -> Auth: fetchProfile(userId)
+    Auth -> DB: profiles.select().eq('id', userId)
+    DB --> Auth: profile data
+    Auth --> App: {error: null}
+    App --> User: Navigate to Home Screen
+else Registration Failed
+    Auth --> App: {error: message}
+    App --> User: Show Error Alert
+end
+
+@enduml

@@ -1,0 +1,84 @@
+@startuml
+!theme plain
+title Donation Lifecycle Activity Diagram
+
+|Donor|
+start
+:Open Create Screen;
+:Fill donation details;
+:Select category;
+:Enter location;
+
+if (Add image?) then (yes)
+    :Select image from gallery;
+    :Upload image to storage;
+else (no)
+endif
+
+:Submit donation;
+
+|System|
+:Validate input;
+
+if (Valid?) then (yes)
+    :Save donation with\nstatus = 'pending';
+    :Notify admin;
+else (no)
+    |Donor|
+    :Show validation error;
+    stop
+endif
+
+|Admin|
+:Review donation;
+:Check content appropriateness;
+
+if (Approve?) then (yes)
+    :Update status = 'available';
+    |System|
+    :Make visible to recipients;
+else (no)
+    :Update status = 'rejected';
+    |System|
+    :Notify donor;
+    stop
+endif
+
+|Recipient|
+:Browse available donations;
+:View donation details;
+:Click "Request This Item";
+:Enter request message;
+
+|System|
+:Create request with\nstatus = 'pending';
+:Notify donor;
+
+|Donor|
+:Review request;
+:Read recipient message;
+
+if (Approve request?) then (yes)
+    |System|
+    :Update request status = 'approved';
+    :Update donation status = 'claimed';
+    :Share donor contact with recipient;
+    
+    |Donor|
+    :Coordinate handover;
+    :Mark as complete;
+    
+    |System|
+    :Update donation status = 'completed';
+    
+    |Recipient|
+    :Rate donor (optional);
+else (no)
+    |System|
+    :Update request status = 'rejected';
+    :Notify recipient;
+endif
+
+stop
+
+@enduml
