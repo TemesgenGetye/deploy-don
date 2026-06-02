@@ -145,7 +145,7 @@ export default function MoneySendingModal({
             callback_url: `${apiUrl}/api/chapa/callback`,
             return_url: `${apiUrl}/payment/success`,
             customization: {
-              title: `Campaign: ${campaignTitle}`,
+              title: `Campaign ${campaignTitle}`.slice(0, 16).replace(/[^a-zA-Z0-9\-_. ]/g, "").trim() || "Donation",
               description: `Support for ${recipientName}`,
             },
           };
@@ -164,7 +164,7 @@ export default function MoneySendingModal({
 
           const chapaDirectUrl = "https://api.chapa.co/v1/transaction/initialize";
           console.log(`[MoneySend] Chapa direct: POST ${chapaDirectUrl}`);
-          const res = await fetchWithTimeout(chapaDirectUrl, {
+          const res2 = await fetchWithTimeout(chapaDirectUrl, {
             method: "POST",
             headers: {
               Authorization: `Bearer ${CHAPA_SECRET_KEY}`,
@@ -172,9 +172,10 @@ export default function MoneySendingModal({
             },
             body: JSON.stringify(payload),
           });
-          const data = await res.json();
-          if (data.status === "success" && data.data?.checkout_url) return data.data.checkout_url;
-          throw new Error(data.message || "Chapa initialization failed");
+          const data2 = await res2.json();
+          if (data2.status === "success" && data2.data?.checkout_url) return data2.data.checkout_url;
+          const errMsg = typeof data2.message === "string" ? data2.message : JSON.stringify(data2.message);
+          throw new Error(errMsg || "Chapa initialization failed");
         }
 
 
